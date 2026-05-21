@@ -1,0 +1,19 @@
+  ▲ Next.js 14.2.15
+  - Local:        http://localhost:3344
+
+ ✓ Starting...
+ ✓ Ready in 1993ms
+ ○ Compiling / ...
+ ✓ Compiled / in 4.9s (1258 modules)
+ GET / 200 in 5150ms
+ ○ Compiling /residences ...
+ ✓ Compiled /residences in 2.7s (1244 modules)
+ GET /residences 200 in 2834ms
+ ✓ Compiled /residences/[slug] in 265ms (1244 modules)
+ GET /residences/residence-3b-st-maarten 200 in 781ms
+ ✓ Compiled /location in 202ms (1246 modules)
+ GET /location 200 in 299ms
+ ✓ Compiled /why-punda in 228ms (1250 modules)
+ GET /why-punda 200 in 304ms
+ ✓ Compiled /contact in 238ms (1254 modules)
+ GET /contact 200 in 303ms

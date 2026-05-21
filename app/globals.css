@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #FBF7EE;
+  --color-ink: #1F1A14;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "ss02", "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #E89B86; color: #1F1A14; }
+
+/* Thin elegant divider */
+.hairline { height: 1px; background: linear-gradient(to right, transparent, rgba(31,26,20,0.18), transparent); }
+
+/* Editorial number eyebrow */
+.eyebrow {
+  font-family: var(--font-body), system-ui;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8C8273;
+}
+
+/* Arched image mask — French + colonial nod */
+.arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  overflow: hidden;
+}
+
+/* Link underline */
+.link-quiet {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.22,0.61,0.36,1);
+}
+.link-quiet:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid #2A6664;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Respect reduced motion is handled per-component via Framer Motion `useReducedMotion`. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
