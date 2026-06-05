@@ -14,8 +14,8 @@ export function CTABand({
 }) {
   return (
     <section className="relative overflow-hidden bg-bone py-24 md:py-32">
-      <div aria-hidden className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-coral/30 blur-3xl" />
-      <div aria-hidden className="absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-teal/25 blur-3xl" />
+      <div aria-hidden="true" className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-forest/15 blur-3xl" />
+      <div aria-hidden="true" className="absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-forest/15 blur-3xl" />
       <Container className="relative">
         <div className="max-w-3xl">
           <div className="eyebrow">{eyebrow}</div>

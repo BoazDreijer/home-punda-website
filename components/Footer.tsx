@@ -8,7 +8,7 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-2">
-            <div className="font-serif text-2xl tracking-tightish">{site.projectName}</div>
+            <div className="font-serif text-2xl tracking-tightish" translate="no">{site.projectName}</div>
             <p className="mt-3 max-w-prose2 text-mist text-sm leading-relaxed">
               {site.projectTagline}
             </p>
@@ -20,8 +20,8 @@ export function Footer() {
           <div>
             <div className="eyebrow mb-3">Contact</div>
             <ul className="text-sm space-y-1">
-              <li><a className="link-quiet" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-              <li><a className="link-quiet" href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></li>
+              <li><a className="link-quiet" href={`mailto:${site.contact.email}`} translate="no">{site.contact.email}</a></li>
+              <li><a className="link-quiet" href={`tel:${site.contact.phone}`} translate="no">{site.contact.phone}</a></li>
               <li>
                 <a className="link-quiet" href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}>
                   WhatsApp

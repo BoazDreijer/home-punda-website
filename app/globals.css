@@ -7,6 +7,10 @@
   --color-ink: #1F1A14;
 }
 
+html {
+  color-scheme: light;
+}
+
 html, body {
   background: var(--color-bg);
   color: var(--color-ink);
@@ -15,7 +19,20 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #E89B86; color: #1F1A14; }
+h1, h2, h3 {
+  text-wrap: pretty;
+}
+h1, h2 {
+  text-wrap: balance;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+::selection { background: #234B33; color: #FBF7EE; }
 
 /* Thin elegant divider */
 .hairline { height: 1px; background: linear-gradient(to right, transparent, rgba(31,26,20,0.18), transparent); }
@@ -50,7 +67,7 @@ html, body {
 
 /* Focus */
 :focus-visible {
-  outline: 2px solid #2A6664;
+  outline: 2px solid #234B33;
   outline-offset: 3px;
   border-radius: 2px;
 }

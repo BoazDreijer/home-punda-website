@@ -18,15 +18,10 @@ const config: Config = {
         graphite: "#3A332A",
         mist: "#8C8273",     // muted body / labels
 
-        // Punda accents — colorful but composed
-        coral: "#E89B86",    // soft pastel coral/blush
-        ochre: "#C99457",    // marigold / ochre
-        teal: "#3E8C8A",     // Caribbean teal
-        sky: "#9DBDD3",      // dusty sky blue
-        // Deeper variants for AA contrast on text
-        coralDeep: "#B7654E",
-        tealDeep: "#2A6664",
-        ochreDeep: "#8A5F2B"
+        // Brand accent — dark green family, paired with the cream/beige neutrals
+        forest: "#234B33",     // primary dark green
+        forestDeep: "#15301E", // deeper variant for AA-contrast text on cream
+        sage: "#8FA08D"        // muted light sage for subtle highlights
       },
       fontFamily: {
         serif: ["var(--font-display)", "Georgia", "serif"],

@@ -1,18 +1,280 @@
 /**
- * The 6 residences. EDIT THIS FILE to update the whole site.
+ * Home Punda — 3 floors of residences, between Prinsenstraat 84 and Wolkstraat.
  *
- * Pricing ladder (USD):
- *   Floor 1 (entry):  $520,786.52  (unit A) — unit B priced modestly above A
- *   Floor 2 (mid):    around $694,382.02
- *   Floor 3 (top):    up to $954,775.28 (unit B is the top-priced penthouse)
+ * EACH FLOOR is sold either as:
+ *   - TWO half-floor residences of ~150 m² (units A and B), or
+ *   - ONE full-floor residence of ~300 m² (the same two units combined).
  *
- * `gallery` and `floorPlan` use Unsplash placeholders — replace with real renders.
+ * The site renders both options per floor; final configuration is decided
+ * during pre-sales.
+ *
+ * EDIT THIS FILE to update pricing, availability, copy, or imagery.
+ *
+ * Pricing (USD) — half-floor (150 m²) units:
+ *   Floor 1 (entry):  $520,786.52  (1A)  /  $548,921.40  (1B)
+ *   Floor 2 (mid):    $694,382.02  (2A)  /  $721,540.18  (2B)
+ *   Floor 3 (top):    $882,450.00  (3A)  /  $954,775.28  (3B)
+ *
+ * Full-floor (300 m²) prices default to the sum of the two units.
+ *
+ * `gallery` and `floorPlan*` use Unsplash placeholders — replace with real renders.
  */
 
 export type Status = "Available" | "Reserved" | "Sold";
 
+/** A 150 m² half-floor unit. Two per floor. */
+export interface HalfFloorUnit {
+  code: "A" | "B";
+  name: string;          // "Residence 1A"
+  status: Status;
+  priceUsd: number;
+  beds: number;
+  baths: number;
+  balcony: string;
+  parking: string;
+  shortDescription: string;
+}
+
+/** The combined 300 m² option for an entire floor. */
+export interface FullFloorOption {
+  name: string;          // "Residence 1 · Full Floor"
+  status: Status;        // Available only if BOTH half-floor units are Available
+  priceUsd: number;
+  beds: number;
+  baths: number;
+  balcony: string;
+  parking: string;
+  shortDescription: string;
+}
+
+/** A whole floor of the building. */
+export interface Floor {
+  slug: string;          // "floor-1"
+  number: 1 | 2 | 3;
+  label: string;         // "Entry level" | "Mid floor" | "Top floor"
+  shortDescription: string;
+  description: string;
+  sizeSqmHalf: 150;
+  sizeSqmFull: 300;
+  features: string[];    // applies to both half- and full-floor variants
+  gallery: string[];
+  floorPlanHalf: string; // diagram showing the two-unit split
+  floorPlanFull: string; // diagram showing the combined 300 m² layout
+  units: [HalfFloorUnit, HalfFloorUnit];
+  fullFloor: FullFloorOption;
+  accent: "forest";
+}
+
+// Placeholder gallery sources (Unsplash). Replace with project photography / renders.
+const g = (id: string) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
+
+// Status of a full-floor option = the "weakest" status of the two half units.
+const fullStatus = (a: Status, b: Status): Status => {
+  if (a === "Sold" || b === "Sold") return "Sold";
+  if (a === "Reserved" || b === "Reserved") return "Reserved";
+  return "Available";
+};
+
+const sharedFeatures = [
+  "Open-plan living with kitchen island",
+  "European oak floors throughout",
+  "3.00 m ceiling heights",
+  "Loggia 20–24 m² with planters & irrigation tap",
+  "Smart climate control · all-electric",
+  "Private elevator access · own parking space",
+  "Acoustic-premium walls between residences",
+  "Heritage façade restored per UNESCO bufferzone guidance"
+];
+
+export const floors: Floor[] = [
+  {
+    slug: "floor-1",
+    number: 1,
+    label: "Entry level",
+    shortDescription:
+      "The entry-level floor — bright residences with the calm of being one flight up from the street.",
+    description:
+      "One flight up from the Prinsenstraat shopfronts. Two residences of approximately 150 m², or one full-floor residence of approximately 300 m².",
+    sizeSqmHalf: 150,
+    sizeSqmFull: 300,
+    features: sharedFeatures,
+    gallery: [
+      g("photo-1505691938895-1758d7feb511"),
+      g("photo-1505693416388-ac5ce068fe85"),
+      g("photo-1502672260266-1c1ef2d93688")
+    ],
+    floorPlanHalf: g("photo-1503387762-592deb58ef4e"),
+    floorPlanFull: g("photo-1503387762-592deb58ef4e"),
+    units: [
+      {
+        code: "A",
+        name: "Residence 1A",
+        status: "Available",
+        priceUsd: 520786.52,
+        beds: 2,
+        baths: 2,
+        balcony: "Private loggia, 20 m²",
+        parking: "1 private parking space",
+        shortDescription:
+          "Half-floor residence on the entry level — open-plan living, two bedrooms, and a private loggia."
+      },
+      {
+        code: "B",
+        name: "Residence 1B",
+        status: "Available",
+        priceUsd: 548921.40,
+        beds: 2,
+        baths: 2,
+        balcony: "Private loggia, 22 m²",
+        parking: "1 private parking space",
+        shortDescription:
+          "Half-floor residence on the entry level — slightly larger plan with a longer loggia."
+      }
+    ],
+    fullFloor: {
+      name: "Residence 1 · Full Floor",
+      status: fullStatus("Available", "Available"),
+      priceUsd: 1069707.92,
+      beds: 4,
+      baths: 4,
+      balcony: "Two private loggias · 42 m² combined",
+      parking: "2 private parking spaces",
+      shortDescription:
+        "The full entry-level floor as one residence — approximately 300 m² of continuous living space."
+    },
+    accent: "forest"
+  },
+  {
+    slug: "floor-2",
+    number: 2,
+    label: "Mid floor",
+    shortDescription:
+      "The middle floor — elevated views across Punda’s painted rooftops, with the building’s warmest light.",
+    description:
+      "The middle of the building, with elevated sightlines toward the colonial rooftops of Punda. Two residences of approximately 150 m², or one full-floor residence of approximately 300 m².",
+    sizeSqmHalf: 150,
+    sizeSqmFull: 300,
+    features: sharedFeatures,
+    gallery: [
+      g("photo-1512917774080-9991f1c4c750"),
+      g("photo-1505691938895-1758d7feb511"),
+      g("photo-1493809842364-78817add7ffb")
+    ],
+    floorPlanHalf: g("photo-1503387762-592deb58ef4e"),
+    floorPlanFull: g("photo-1503387762-592deb58ef4e"),
+    units: [
+      {
+        code: "A",
+        name: "Residence 2A",
+        status: "Reserved",
+        priceUsd: 694382.02,
+        beds: 3,
+        baths: 2,
+        balcony: "Private loggia, 22 m²",
+        parking: "1 private parking space",
+        shortDescription:
+          "Half-floor residence on the mid level — three bedrooms and an elevated loggia."
+      },
+      {
+        code: "B",
+        name: "Residence 2B",
+        status: "Available",
+        priceUsd: 721540.18,
+        beds: 3,
+        baths: 2,
+        balcony: "Private loggia, 24 m²",
+        parking: "1 private parking space",
+        shortDescription:
+          "Half-floor residence on the mid level — corner light and the building’s longest loggia."
+      }
+    ],
+    fullFloor: {
+      name: "Residence 2 · Full Floor",
+      status: fullStatus("Reserved", "Available"),
+      priceUsd: 1415922.20,
+      beds: 5,
+      baths: 4,
+      balcony: "Two private loggias · 46 m² combined",
+      parking: "2 private parking spaces",
+      shortDescription:
+        "The full mid-floor as one residence — approximately 300 m² with two loggias and dual aspect."
+    },
+    accent: "forest"
+  },
+  {
+    slug: "floor-3",
+    number: 3,
+    label: "Top floor · Penthouse",
+    shortDescription:
+      "The penthouse floor — extra ceiling height, the longest loggias, and the option of a private plunge pool.",
+    description:
+      "The top of the building. Two penthouse residences of approximately 150 m², or one full-floor penthouse of approximately 300 m². Wow-factor materialisation and the option of a private plunge pool integrated into the loggia.",
+    sizeSqmHalf: 150,
+    sizeSqmFull: 300,
+    features: [
+      ...sharedFeatures,
+      "Extra ceiling height where permitted",
+      "Optional plunge pool integrated in the loggia",
+      "Premium materialisation — top-floor finish package"
+    ],
+    gallery: [
+      g("photo-1502005229762-cf1b2da7c5d6"),
+      g("photo-1505691938895-1758d7feb511"),
+      g("photo-1512917774080-9991f1c4c750")
+    ],
+    floorPlanHalf: g("photo-1503387762-592deb58ef4e"),
+    floorPlanFull: g("photo-1503387762-592deb58ef4e"),
+    units: [
+      {
+        code: "A",
+        name: "Residence 3A",
+        status: "Available",
+        priceUsd: 882450.00,
+        beds: 3,
+        baths: 3,
+        balcony: "Private penthouse loggia, 24 m² · plunge-pool option",
+        parking: "1 private parking space",
+        shortDescription:
+          "Half-floor penthouse — extra ceiling height, premium finish, optional plunge pool in the loggia."
+      },
+      {
+        code: "B",
+        name: "Residence 3B",
+        status: "Available",
+        priceUsd: 954775.28,
+        beds: 3,
+        baths: 3,
+        balcony: "Private penthouse loggia, 24 m² · plunge-pool option",
+        parking: "2 private parking spaces",
+        shortDescription:
+          "Half-floor penthouse — corner orientation, two parking spaces, optional plunge pool in the loggia."
+      }
+    ],
+    fullFloor: {
+      name: "Residence 3 · Full-Floor Penthouse",
+      status: fullStatus("Available", "Available"),
+      priceUsd: 1837225.28,
+      beds: 5,
+      baths: 5,
+      balcony: "Two penthouse loggias · 48 m² combined · plunge-pool option",
+      parking: "3 private parking spaces",
+      shortDescription:
+        "The full top-floor as a single penthouse — approximately 300 m², the building’s largest plan, with the option of a private plunge pool."
+    },
+    accent: "forest"
+  }
+];
+
+/**
+ * Flat list of half-floor units. Kept for components that present
+ * individual residences (cards, selectors, sitemap).
+ *
+ * Each unit's `slug` is the floor slug + the unit code, e.g. `floor-1-a`.
+ */
 export interface Residence {
   slug: string;
+  floorSlug: string;
   name: string;
   floor: 1 | 2 | 3;
   unitLabel: "A" | "B";
@@ -21,197 +283,45 @@ export interface Residence {
   baths: number;
   sizeSqm: number;
   priceUsd: number;
-  balcony: string;       // e.g. "Private balcony, 14 m²"
-  parking: string;       // e.g. "1 private parking space"
+  balcony: string;
+  parking: string;
   shortDescription: string;
   features: string[];
-  gallery: string[];     // image URLs
-  floorPlan: string;     // image URL
-  accent: "coral" | "ochre" | "teal" | "sky";
+  gallery: string[];
+  floorPlan: string;
+  accent: "forest";
 }
 
-// Placeholder gallery sources (Unsplash). Replace with project photography/renders.
-const g = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
+export const residences: Residence[] = floors.flatMap((f) =>
+  f.units.map<Residence>((u) => ({
+    slug: `${f.slug}-${u.code.toLowerCase()}`,
+    floorSlug: f.slug,
+    name: u.name,
+    floor: f.number,
+    unitLabel: u.code,
+    status: u.status,
+    beds: u.beds,
+    baths: u.baths,
+    sizeSqm: f.sizeSqmHalf,
+    priceUsd: u.priceUsd,
+    balcony: u.balcony,
+    parking: u.parking,
+    shortDescription: u.shortDescription,
+    features: f.features,
+    gallery: f.gallery,
+    floorPlan: f.floorPlanHalf,
+    accent: f.accent
+  }))
+);
 
-export const residences: Residence[] = [
-  {
-    slug: "residence-1a-bonaire",
-    name: "Residence 1A · Bonaire",
-    floor: 1,
-    unitLabel: "A",
-    status: "Available",
-    beds: 2,
-    baths: 2,
-    sizeSqm: 104,
-    priceUsd: 520786.52,
-    balcony: "Private balcony, 11 m²",
-    parking: "1 private parking space",
-    shortDescription:
-      "A bright ground-level home with a quiet inner-courtyard balcony, steps from Handelskade.",
-    features: [
-      "Open-plan kitchen with stone island",
-      "European oak floors throughout",
-      "Floor-to-ceiling sliding doors",
-      "Smart climate control & blackout shades",
-      "Heritage façade preserved per UNESCO guidance"
-    ],
-    gallery: [
-      g("photo-1505691938895-1758d7feb511"),
-      g("photo-1505693416388-ac5ce068fe85"),
-      g("photo-1502672260266-1c1ef2d93688")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "coral"
-  },
-  {
-    slug: "residence-1b-curacao",
-    name: "Residence 1B · Curaçao",
-    floor: 1,
-    unitLabel: "B",
-    status: "Available",
-    beds: 2,
-    baths: 2,
-    sizeSqm: 112,
-    priceUsd: 548921.40,
-    balcony: "Private balcony, 13 m²",
-    parking: "1 private parking space",
-    shortDescription:
-      "A slightly larger entry-floor home with afternoon light and a generous living room.",
-    features: [
-      "Corner orientation, dual aspect",
-      "Stone kitchen island, induction cooktop",
-      "European oak floors throughout",
-      "Walk-in shower, freestanding tub",
-      "Storage room on parking level"
-    ],
-    gallery: [
-      g("photo-1493809842364-78817add7ffb"),
-      g("photo-1484154218962-a197022b5858"),
-      g("photo-1494526585095-c41746248156")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "ochre"
-  },
-  {
-    slug: "residence-2a-aruba",
-    name: "Residence 2A · Aruba",
-    floor: 2,
-    unitLabel: "A",
-    status: "Reserved",
-    beds: 3,
-    baths: 2,
-    sizeSqm: 128,
-    priceUsd: 694382.02,
-    balcony: "Private balcony, 16 m² with city view",
-    parking: "1 private parking space",
-    shortDescription:
-      "Mid-level residence with three bedrooms and elevated views across Punda's painted rooftops.",
-    features: [
-      "Three bedrooms, two bathrooms",
-      "Open kitchen-dining with island seating",
-      "European oak floors throughout",
-      "Heritage windows on protected façade",
-      "Smart home: lighting, climate, audio"
-    ],
-    gallery: [
-      g("photo-1512917774080-9991f1c4c750"),
-      g("photo-1505691938895-1758d7feb511"),
-      g("photo-1493809842364-78817add7ffb")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "teal"
-  },
-  {
-    slug: "residence-2b-saba",
-    name: "Residence 2B · Saba",
-    floor: 2,
-    unitLabel: "B",
-    status: "Available",
-    beds: 3,
-    baths: 2,
-    sizeSqm: 134,
-    priceUsd: 721540.18,
-    balcony: "Private balcony, 18 m² with city view",
-    parking: "1 private parking space",
-    shortDescription:
-      "The brighter mid-floor home — larger living space, corner light, and a long balcony.",
-    features: [
-      "Corner unit, dual aspect",
-      "Eat-in kitchen with marble counters",
-      "Primary suite with walk-in wardrobe",
-      "European oak floors throughout",
-      "Heritage windows, double-glazed"
-    ],
-    gallery: [
-      g("photo-1502005229762-cf1b2da7c5d6"),
-      g("photo-1493809842364-78817add7ffb"),
-      g("photo-1505691938895-1758d7feb511")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "sky"
-  },
-  {
-    slug: "residence-3a-st-eustatius",
-    name: "Residence 3A · St. Eustatius",
-    floor: 3,
-    unitLabel: "A",
-    status: "Available",
-    beds: 3,
-    baths: 3,
-    sizeSqm: 148,
-    priceUsd: 882450.00,
-    balcony: "Private balcony, 22 m² with rooftop view",
-    parking: "1 private parking space",
-    shortDescription:
-      "Top-floor home with cathedral ceilings and long sightlines toward the Queen Emma bridge.",
-    features: [
-      "Top-floor ceilings to 3.4 m",
-      "Three bedrooms, three bathrooms",
-      "Chef's kitchen with full pantry",
-      "European oak floors throughout",
-      "Heritage rooftop terrace access"
-    ],
-    gallery: [
-      g("photo-1505691938895-1758d7feb511"),
-      g("photo-1502005229762-cf1b2da7c5d6"),
-      g("photo-1493809842364-78817add7ffb")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "coral"
-  },
-  {
-    slug: "residence-3b-st-maarten",
-    name: "Residence 3B · St. Maarten",
-    floor: 3,
-    unitLabel: "B",
-    status: "Available",
-    beds: 3,
-    baths: 3,
-    sizeSqm: 162,
-    priceUsd: 954775.28,
-    balcony: "Wrap-around terrace, 28 m² with sea & bridge view",
-    parking: "2 private parking spaces",
-    shortDescription:
-      "The penthouse. Wrap-around terrace, sea-and-bridge views, and the largest plan in the building.",
-    features: [
-      "Penthouse — largest plan",
-      "Wrap-around private terrace",
-      "Chef's kitchen with full pantry",
-      "Primary suite with walk-in wardrobe & spa bath",
-      "Two private parking spaces"
-    ],
-    gallery: [
-      g("photo-1502005229762-cf1b2da7c5d6"),
-      g("photo-1505691938895-1758d7feb511"),
-      g("photo-1512917774080-9991f1c4c750")
-    ],
-    floorPlan: g("photo-1503387762-592deb58ef4e"),
-    accent: "ochre"
-  }
-];
-
+/**
+ * Headline price range across the whole project, spanning the cheapest
+ * half-floor unit to the most expensive full-floor penthouse.
+ */
 export const headlinePriceRange = {
-  from: residences[0].priceUsd,
-  to: residences[residences.length - 1].priceUsd
+  from: floors[0].units[0].priceUsd,
+  to: floors[floors.length - 1].fullFloor.priceUsd,
+  // Range across only the half-floor (150 m²) units, if needed separately.
+  halfFloorFrom: floors[0].units[0].priceUsd,
+  halfFloorTo: floors[floors.length - 1].units[1].priceUsd
 };

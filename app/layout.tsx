@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
@@ -31,9 +31,18 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://homepunda.example") // TODO: replace
 };
 
+export const viewport: Viewport = {
+  themeColor: "#FBF7EE",
+  colorScheme: "light"
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" style={{ colorScheme: "light" }} className={`${display.variable} ${body.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className="font-sans bg-cream text-ink antialiased">
         <Nav />
         <main id="main">{children}</main>

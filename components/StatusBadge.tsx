@@ -2,8 +2,8 @@ import { cn } from "@/lib/cn";
 import type { Status } from "@/data/residences";
 
 const map: Record<Status, { label: string; cls: string; dot: string }> = {
-  Available: { label: "Available", cls: "bg-teal/15 text-tealDeep border-tealDeep/30", dot: "bg-tealDeep" },
-  Reserved: { label: "Reserved", cls: "bg-ochre/20 text-ochreDeep border-ochreDeep/30", dot: "bg-ochreDeep" },
+  Available: { label: "Available", cls: "bg-forest/10 text-forestDeep border-forestDeep/30", dot: "bg-forest" },
+  Reserved: { label: "Reserved", cls: "bg-cream text-graphite border-ink/30", dot: "bg-graphite" },
   Sold: { label: "Sold", cls: "bg-ink/10 text-graphite border-ink/30", dot: "bg-graphite" }
 };
 

@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { residences } from "@/data/residences";
+import { useId, useState } from "react";
+import { floors } from "@/data/residences";
 import { Button } from "./Button";
 
 /**
@@ -20,6 +20,7 @@ export function InquiryForm({ defaultUnit }: { defaultUnit?: string }) {
     <form
       onSubmit={async (e) => {
         e.preventDefault();
+        if (pending) return;
         setPending(true);
         // TODO: replace with real submission
         await new Promise((r) => setTimeout(r, 700));
@@ -28,77 +29,153 @@ export function InquiryForm({ defaultUnit }: { defaultUnit?: string }) {
       }}
       className="grid gap-5"
       aria-label="Register interest"
+      noValidate={false}
     >
       <div className="grid md:grid-cols-2 gap-5">
-        <Field label="Full name" name="name" required />
-        <Field label="Email" type="email" name="email" required />
+        <Field label="Full name" name="name" autoComplete="name" required />
+        <Field
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          inputMode="email"
+          spellCheck={false}
+          required
+        />
       </div>
       <div className="grid md:grid-cols-2 gap-5">
-        <Field label="Phone" name="phone" />
-        <SelectField label="Unit of interest" name="unit" defaultValue={defaultUnit}>
-          <option value="">Any residence</option>
-          {residences.map((r) => (
-            <option key={r.slug} value={r.slug}>{r.name}</option>
+        <Field
+          label="Phone"
+          type="tel"
+          name="phone"
+          autoComplete="tel"
+          inputMode="tel"
+          spellCheck={false}
+        />
+        <SelectField label="Floor / residence of interest" name="unit" defaultValue={defaultUnit}>
+          <option value="">Any floor</option>
+          {floors.map((f) => (
+            <optgroup key={f.slug} label={`Floor ${f.number} · ${f.label}`}>
+              <option value={`${f.slug}-a`}>{f.units[0].name} — 150 m²</option>
+              <option value={`${f.slug}-b`}>{f.units[1].name} — 150 m²</option>
+              <option value={`${f.slug}-full`}>{f.fullFloor.name} — 300 m²</option>
+            </optgroup>
           ))}
         </SelectField>
       </div>
-      <TextArea label="Message" name="message" rows={4} placeholder="A little about you and what you're looking for…" />
+      <TextArea
+        label="Message"
+        name="message"
+        rows={4}
+        placeholder="A little about you and what you’re looking for…"
+      />
       <div className="flex items-center gap-4 pt-2">
-        <Button type="submit" variant="primary">
+        <Button type="submit" variant="primary" disabled={pending} ariaBusy={pending}>
           {pending ? "Sending…" : "Send inquiry"}
         </Button>
         <p className="text-xs text-mist max-w-prose2">
-          By submitting, you agree to be contacted about {`Home Punda`}. We never share your details.
+          By submitting, you agree to be contacted about Home Punda. We never share your details.
         </p>
       </div>
-      {submitted && (
-        <p role="status" className="mt-2 text-sm text-tealDeep">
-          Thank you — we'll be in touch shortly.
-        </p>
-      )}
+      <p
+        role="status"
+        aria-live="polite"
+        className={submitted ? "mt-2 text-sm text-forestDeep" : "sr-only"}
+      >
+        {submitted ? "Thank you — we’ll be in touch shortly." : ""}
+      </p>
     </form>
   );
 }
 
-function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+  autoComplete,
+  inputMode,
+  spellCheck
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  autoComplete?: string;
+  inputMode?: "text" | "email" | "tel" | "url" | "numeric" | "decimal" | "search" | "none";
+  spellCheck?: boolean;
+}) {
+  const id = useId();
   return (
-    <label className="block">
-      <span className="eyebrow block mb-2">{label}{required && " *"}</span>
+    <div>
+      <label htmlFor={id} className="eyebrow block mb-2">
+        {label}{required && " *"}
+      </label>
       <input
+        id={id}
         type={type}
         name={name}
         required={required}
-        className="w-full bg-transparent border-b border-ink/25 py-3 focus:border-ink outline-none transition-colors"
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        spellCheck={spellCheck}
+        className="w-full bg-transparent border-b border-ink/25 py-3 transition-colors duration-200 outline-none focus:border-ink focus:border-b-2 focus-visible:border-forestDeep"
       />
-    </label>
+    </div>
   );
 }
 
-function SelectField({ label, name, children, defaultValue }: { label: string; name: string; children: React.ReactNode; defaultValue?: string }) {
+function SelectField({
+  label,
+  name,
+  children,
+  defaultValue
+}: {
+  label: string;
+  name: string;
+  children: React.ReactNode;
+  defaultValue?: string;
+}) {
+  const id = useId();
   return (
-    <label className="block">
-      <span className="eyebrow block mb-2">{label}</span>
+    <div>
+      <label htmlFor={id} className="eyebrow block mb-2">{label}</label>
       <select
+        id={id}
         name={name}
         defaultValue={defaultValue}
-        className="w-full bg-transparent border-b border-ink/25 py-3 focus:border-ink outline-none"
+        autoComplete="off"
+        style={{ backgroundColor: "#FBF7EE", color: "#1F1A14" }}
+        className="w-full border-b border-ink/25 py-3 transition-colors duration-200 outline-none focus:border-ink focus:border-b-2 focus-visible:border-forestDeep"
       >
         {children}
       </select>
-    </label>
+    </div>
   );
 }
 
-function TextArea({ label, name, rows = 4, placeholder }: { label: string; name: string; rows?: number; placeholder?: string }) {
+function TextArea({
+  label,
+  name,
+  rows = 4,
+  placeholder
+}: {
+  label: string;
+  name: string;
+  rows?: number;
+  placeholder?: string;
+}) {
+  const id = useId();
   return (
-    <label className="block">
-      <span className="eyebrow block mb-2">{label}</span>
+    <div>
+      <label htmlFor={id} className="eyebrow block mb-2">{label}</label>
       <textarea
+        id={id}
         name={name}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-transparent border-b border-ink/25 py-3 focus:border-ink outline-none transition-colors resize-none"
+        className="w-full bg-transparent border-b border-ink/25 py-3 transition-colors duration-200 outline-none resize-none focus:border-ink focus:border-b-2 focus-visible:border-forestDeep"
       />
-    </label>
+    </div>
   );
 }
